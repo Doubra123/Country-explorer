@@ -1,9 +1,5 @@
 // 1. Settings
-
-const BASE_URL = "https://api.restcountries.com/countries/v5";
-const FIELDS =
-  "names.common,names.official,codes.alpha_3,capitals,flag.url_svg,flag.description,region,subregion,population,languages,currencies,timezones";
-const PAGE_SIZE = 100;
+const API_URL = "/api/countries";
 const NOT_AVAILABLE = "Not available";
 
 // 2. Page elements
@@ -23,24 +19,11 @@ let allCountries = [];
 
 // 4. Functions
 async function fetchAllCountries() {
-  const countries = [];
-  let offset = 0;
-  let more = true;
-
-  while (more) {
-    const url = `${BASE_URL}?response_fields=${FIELDS}&limit=${PAGE_SIZE}&offset=${offset}`;
-    const response = await fetch(url, {
-      headers: { Authorization: `Bearer ${API_KEY}` },
-    });
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`);
-    }
-    const json = await response.json();
-    countries.push(...json.data.objects);
-    more = json.data.meta.more;
-    offset += PAGE_SIZE;
+  const response = await fetch(API_URL);
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
   }
-  return countries;
+  return await response.json();
 }
 
 function getCapital(country) {
