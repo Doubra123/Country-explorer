@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Explorer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Country Explorer</h1>
+      <p>Browse, search and learn about countries around the world.</p>
+    </header>
+    <main>
+      <section class="controls">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Search By Country Name" />
+        <label for="region">Region</label>
+        <select id="region">
+          <option value="">All regions</option>
+          <option value="Africa">Africa</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Americas">Americas</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </section>
+
+      <section class="results">
+        <p id="loading" hidden>Loading countries…</p>
+
+        <div id="error" hidden>
+          <p>
+            Sorry, we couldn't load the countries. Please check your internet
+            connection and try again.
+          </p>
+          <button id="retry" type="button">Try again</button>
+        </div>
+
+        <p id="empty" hidden>
+          No countries match your search. Check the spelling or try a different
+          region.
+        </p>
+
+        <div id="country-grid"></div>
+      </section>
+    </main>
+    <footer>
+      <p>Built by @DOUBRA· Front-end Web Development Internship, Week 2</p>
+      <p>
+        Data from
+        <a href="https://restcountries.com" target="_blank" rel="noopener"
+          >REST Countries API</a
+        >
+      </p>
+    </footer>
+    <dialog id="country-modal">
+      <button id="modal-close" type="button">Close</button>
+      <div id="modal-content"></div>
+    </dialog>
+    <script src="js/script.js"></script>
+    <script src="js/config.js"></script>
+  </body>
+</html>
